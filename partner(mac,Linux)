@@ -1,0 +1,289 @@
+import sys,random,os,time,msvcrt,termios
+os.system("")
+s="\033[91m"
+q="\033[92m"
+w="\033[93m"
+r="\033[94m"
+t="\033[95m"
+Colors={
+    0:(250,222,178), #보지 주변 살
+    1:(222,72,145),  #보지 가장 안쪽 살
+    2:(224, 172, 105), #자지
+    3:(246,151,197), #보지 외곽
+    4:(239,143,138), # 귀두
+    5:(239,118,112), #요도입구
+    7:(231,141,131), #귀두 시작부분
+    6:(237,124,179), #보지 중간부분
+    9:(236,28,129)   #클리
+}
+COLORS = {
+    0: (12, 104, 7),      # 찐초록
+    1: (60, 160, 60),     # 초록
+    2: (60, 160, 60),     # 초록
+    4: (60, 160, 60),     # 초록
+    5: (12, 104, 7),      # 찐초록
+    7: (240, 200, 60),    # 노랑
+    8: (60, 160, 60),     # 초록
+    9: (240, 200, 60),    # 노랑
+}
+system="\033[92m"
+reset="\033[0m"
+power=0
+def cp(t,c=s,d=0.1):
+    sys.stdout.write(c)
+    for i in t:
+        sys.stdout.write(i)
+        sys.stdout.flush()
+        time.sleep(d)
+    sys.stdout.write(reset)
+    sys.stdout.flush()
+    return ""
+def randint(x):
+    a=ask("강화하시겠습니까? 종료하고 싶으시면 n을 입력해주세요. (y/n)\n")
+    if a.lower()!="n":
+        if random.random()<x:
+            for row in d:
+                for c in row:
+                    r,g,b=Colors.get(c,(0,0,0))
+                    sys.stdout.write(f"\033[48;2;{r};{g};{b}m  {reset}")
+                sys.stdout.write("\n")
+            return True
+        else:
+            for row in e:
+                for c in row:
+                    r,g,b=Colors.get(c,(0,0,0))
+                    sys.stdout.write(f"\033[48;2;{r};{g};{b}m  {reset}")
+                sys.stdout.write("\n")
+            return False
+    else:
+        return None
+try:
+    def flush():
+        while msvcrt.kbhit():
+            msvcrt.getch()
+except ImportError:
+    try:
+        def flush():
+            try:
+                termios.tcflush(sys.stdin.fileno(),termios.TCIFLUSH)
+            except (termios.error,OSError,ValueError):
+                pass
+    except ImportError:
+        def flush():
+            pass
+def ask(t,c=s,d=0.1):
+    cp(t,c,d)
+    flush()
+    return input()
+ask("섹스파트너를 강화시키십시오!\n")
+sys.stdout.write("\n")
+while True:
+    d=[]
+    for y in range(19):
+        d.append([])
+        for x in range(19):
+            if (x==9 and y==6):
+                d[y].append(9)
+            elif (x==9 and y>=9 and y<=10):
+                d[y].append(1)
+            elif ((x==9 and y>=7 and y<=12)
+                    or (x>=8 and x<=10 and y==7)
+                    or (x>=8 and x<=10 and y==8)
+                    or (x>=8 and x<=10 and y==9)
+                    or (x>=8 and x<=10 and y==10)
+                    or (x>=8 and x<=10 and y==11)
+                    ):
+                d[y].append(6)
+            elif ((x==9 and y>=5 and y<=13)
+                    or (x>=8 and x<=10 and y==6)
+                    or (x>=8 and x<=10 and y==7)
+                    or (x>=7 and x<=11 and y==8)
+                    or (x>=7 and x<=11 and y==9)
+                    or (x>=7 and x<=11 and y==10)
+                    or (x>=7 and x<=11 and y==11)
+                    or (x>=8 and x<=10 and y==12)
+                    ):
+                d[y].append(3)
+            else:
+                d[y].append(0)
+    e=[]
+    for y in range(19):
+        e.append([])
+        for x in range(19):
+            if(x==9 and y<2):
+                e[y].append(5)
+            elif ((x>=8 and x<=10 and y==0)
+                or (x>=7 and x<=11 and y==1)
+                or (x>=6 and x<=12 and y==2)
+                or (x>=5 and x<=13 and y==3)
+                or (x>=5 and x<=13 and y==4)
+                ):
+                e[y].append(4)
+            elif ((x>=6 and x<=12 and y==5)
+                or (x>=6 and x<=12 and y==6)
+                ):
+                e[y].append(7)
+            elif ((x==6 and y>=5 and y<=18)
+                or (x==7 and y>=5 and y<=18)
+                or (x==8 and y>=5 and y<=18)
+                or (x==9 and y>=5 and y<=18)
+                or (x==10 and y>=5 and y<=18)
+                or (x==11 and y>=5 and y<=18)
+                or (x==12 and y>=5 and y<=18)
+                or (x==0 and y>=15 and y<=18)
+                or (x==1 and y>=14 and y<=18)
+                or (x==2 and y>=13 and y<=18)
+                or (x==3 and y>=13 and y<=18)
+                or (x==4 and y>=14 and y<=18)
+                or (x==5 and y>=15 and y<=18)
+                or (x==13 and y>=15 and y<=18)
+                or (x==14 and y>=14 and y<=18)
+                or (x==15 and y>=13 and y<=18)
+                or (x==16 and y>=13 and y<=18)
+                or (x==17 and y>=14 and y<=18)
+                or (x==18 and y>=15 and y<=18)
+                ):
+                e[y].append(2)
+            else:
+                e[y].append(0)
+    f=[]
+    for y in range(19):
+        f.append([])
+        for x in range(36):
+            if ((x>14 and x<18 and y==0) or (x==9 and y==1) or (x==15 and y==4)
+                 or (x==18 and y==4) or (x==11 and y==6) or (x==14 and y>5 and y<11) 
+                 or (x==19 and y==6) or (x>8 and x<11 and y==7) or (x==12 and y==7) 
+                 or (x==16 and y==7) or (x>9 and x<12 and y==8) or (x==20 and y==8) 
+                 or (x==13 and y==9) or (x==15 and y==9) or (x==10 and y==10) 
+                 or (x==14 and y==10) or (x==31 and y==10) or (x>13 and x<16 and y==12) 
+                 or (x==12 and y==14) or (x==14 and y>15 and y<18) or (x==16 and y==17)
+                 ):
+                f[y].append(2)
+            elif (x==11 and y==5) or (x==19 and y==7) or (x==15 and y==10) or (x==13 and y==15):
+                f[y].append(1)
+            elif ((x>13 and x<16 and y==3) or (x==17 and y==3) or (x==14 and y==5) 
+                  or (x==16 and y>4 and y<7) or (x==18 and y==5) or (x==12 and y==6) 
+                  or (x==21 and y==6) or (x==13 and y==7) 
+                  or (x==16 and y==8) or (x==16 and y==11) or (x==14 and y==13)
+                  ):
+                f[y].append(4)
+            elif (x==16 and y==3) or (x==16 and y==9) or (x==1 and y==12) or (x==16 and y==14):
+                f[y].append(9)
+            elif ((x==12 and y==3) or (x==18 and y==3) or (x==19 and y==4) 
+                  or (x==9 and y==6) or (x==12 and y==8) or (x==21 and y==8) 
+                  or (x==26 and y==9) or (x==11 and y==10) or (x==17 and y==10) 
+                  or (x==30 and y==10) or (x==17 and y==13) or (x==16 and y==15)
+                  ):
+                f[y].append(0)
+            elif ((x==13 and y==3) or (x==17 and y==5) or (x==18 and y==6) 
+                  or (x==20 and y==6) or (x==21 and y==7) or (x==13 and y==8) 
+                  or (x==15 and y==8) or (x==13 and y==10) or (x==16 and y==10) 
+                  or (x==4 and y==11) or (x==15 and y==11) or (x==17 and y==11) 
+                  or (x==35 and y==11) or (x==0 and y==13)
+                  ):
+                f[y].append(5)
+            elif ((x>9 and x<23 and y==1) or (x>7 and x<25 and y==2) or (x>6 and x<26 and y==3) 
+                  or (x>6 and x<10 and y==4) or (x>19 and x<26 and y==4) or (x>6 and x<10 and y==5) 
+                  or (x>11 and x<14 and y==5) or (x>18 and x<26 and y==5) or (x==8 and y==6) 
+                  or (x==13 and y==6) or (x==17 and y==6) or (x>21 and x<26 and y==6) 
+                  or (x>16 and x<19 and y==7) or (x>21 and x<25 and y==7) or (x>16 and x<20 and y==8) 
+                  or (x>21 and x<25 and y==8) or (x>16 and x<26 and y==9) or (x==12 and y==10) 
+                  or (x>17 and x<30 and y==10) or (x>4 and x<13 and y==11) or (x>20 and x<35 and y==11) 
+                  or (x>1 and x<13 and y==12) or (x>19 and x<=35 and y==12) or (x>0 and x<13 and y==13) 
+                  or (x>14 and x<17 and y==13) or (x>18 and x<=35 and y==13) or (x>=0 and x<12 and y==14) 
+                  or (x>13 and x<16 and y==14) or (x>17 and x<=35 and y==14) or (x>=0 and x<13 and y==15) 
+                  or (x>13 and x<16 and y==15) or (x>16 and x<=35 and y==15) or (x>=0 and x<13 and y==16) 
+                  or (x>14 and x<=35 and y==16) or (x>=0 and x<14 and y==17) or (x>16 and x<=35 and y==17) 
+                  or (x>=0 and x<14 and y==18) or (x>15 and x<=35 and y==18)
+                  ):
+                f[y].append(8)
+            else:
+                f[y].append(7)
+    if power==0:
+        a=randint(1)
+        a
+        if a==None:
+            cp("프로그램을 종료합니다...")
+            break
+        power+=1
+        cp(f"{system}강화에 성공하셨습니다!{reset}\n")
+        sys.stdout.write("\n")
+    if power==1:
+        cp("농운이(1강)\n",s,0.2)
+        sys.stdout.write("\n")
+        a=randint(0.5)
+        if a==None:
+            cp("프로그램을 종료합니다...")
+            break
+        elif a==True:
+            cp(f"{system}강화에 성공하셨습니다!{reset}\n")
+            sys.stdout.write("\n")
+            power+=1
+        else:
+            cp(f"{s}강화에 실패하셨습니다!{reset}\n")
+        sys.stdout.write("\n")
+    if power==2:
+            cp("에스파춤 추는 농운이(2강)\n",q,0.25)
+            sys.stdout.write("\n")
+            a=randint(0.25)
+            if a==None:
+                cp("프로그램을 종료합니다...")
+                break
+            elif a==True:
+                cp(f"{system}강화에 성공하셨습니다!{reset}\n")
+                sys.stdout.write("\n")
+                power+=1
+            else:
+                cp(f"{s}강화에 실패하셨습니다!{reset}\n")
+                sys.stdout.write("\n")
+    if power==3:
+        cp("능이백숙 먹는 농운이(3강)\n",w,0.3)
+        sys.stdout.write("\n")
+        a=randint(0.2)
+        if a==None:
+            cp("프로그램을 종료합니다...")
+            break
+        elif a==True:
+            cp(f"{system}강화에 성공하셨습니다!{reset}\n")
+            sys.stdout.write("\n")
+            power+=1
+        elif randint(0.9)==True:
+            cp(f"{s}강화에 실패하셨습니다!{reset}\n")
+            sys.stdout.write("\n")
+        else:
+            cp(f"{s}농운이 부서지다!!{reset}\n")
+            sys.stdout.write("\n")
+            power-=1
+    if power==4:
+        cp("꽁꽁언노운(4강)\n",r,0.35)
+        sys.stdout.write("\n")
+        a=randint(0.1)
+        if a==None:
+            cp("프로그램을 종료합니다...")
+            break
+        elif a==True:
+            sys.stdout.write("\n")
+            power+=1
+        elif randint(0.85)==True:
+            cp(f"{s}강화에 실패하셨습니다!{reset}\n")
+        else:
+            cp(f"{s}농운이 부서지다!{reset}\n")
+            sys.stdout.write("\n")
+            power-=1
+    if power==5:
+        for row in f:
+            for c in row:
+                r, g, b = COLORS.get(c, (0, 0, 0))
+                sys.stdout.write(f'\033[48;2;{r};{g};{b}m  {reset}')
+                sys.stdout.flush()
+                time.sleep(0.01)
+            sys.stdout.write("\n")
+        cp(f"{system}강화에 성공하셨습니다!{reset}\n")
+        sys.stdout.write("\n")
+        cp("풀파워 각성농운이!!(노무현 운지모드)\n",t,0.4)
+        sys.stdout.write("\n")
+        b=ask("종료하시겠습니까? (y/n)")
+        sys.stdout.write("\n")
+        if b.lower()=="y":
+            cp("프로그램을 종료합니다...")
+            break
