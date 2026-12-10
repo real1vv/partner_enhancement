@@ -1,4 +1,4 @@
-import sys,random,os,time,msvcrt,termios
+import sys,random,os,time,termios
 os.system("")
 s="\033[91m"
 q="\033[92m"
@@ -57,20 +57,8 @@ def randint(x):
             return False
     else:
         return None
-try:
-    def flush():
-        while msvcrt.kbhit():
-            msvcrt.getch()
-except ImportError:
-    try:
-        def flush():
-            try:
-                termios.tcflush(sys.stdin.fileno(),termios.TCIFLUSH)
-            except (termios.error,OSError,ValueError):
-                pass
-    except ImportError:
-        def flush():
-            pass
+def flush():
+        termios.tcflush(sys.stdin.fileno(),termios.TCIFLUSH)
 def ask(t,c=s,d=0.1):
     cp(t,c,d)
     flush()
